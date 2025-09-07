@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gamified Farming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Dropdown toggle function
+        function toggleDropdown(id) {
+            document.querySelectorAll(".dropdown").forEach((menu) => {
+                if (menu.id !== id) menu.classList.add("hidden");
+            });
+            document.getElementById(id).classList.toggle("hidden");
+        }
+        // Close dropdowns if clicked outside
+        window.addEventListener("click", function (e) {
+            if (!e.target.closest(".dropdown-container")) {
+                document.querySelectorAll(".dropdown").forEach((menu) =>
+                    menu.classList.add("hidden")
+                );
+            }
+        });
+    </script>
+</head>
+
+<body class="bg-gradient-to-b from-green-50 to-emerald-100 text-gray-800">
+    <!-- Notification Strip -->
+    <div class="bg-green-700 text-white text-center py-2 text-sm">
+        <a href="#" class="underline hover:text-yellow-200 transition">
+            JUST ANNOUNCED: See why Farmer Needs Sustainable Agriculture For
+            Effective Farming. Read the report.
+        </a>
+    </div>
+
+    <!-- Navbar -->
+    <nav
+        class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-orange-200 via-yellow-100 to-pink-200 shadow-md">
+        <div class="text-xl font-bold text-green-800">🌱 Farmify</div>
+        <ul class="flex gap-6 text-gray-700 font-medium">
+            <!-- Language -->
+            <li class="relative dropdown-container">
+                <button onclick="toggleDropdown('langMenu')" class="hover:text-green-700">
+                    Language ▾
+                </button>
+                <ul id="langMenu" class="dropdown hidden absolute bg-white shadow-md rounded-md mt-2 py-2 w-28 text-sm">
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Hindi</li>
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">English</li>
+                </ul>
+            </li>
+
+            <!-- My Progress -->
+            <li class="relative dropdown-container">
+                <button onclick="toggleDropdown('progressMenu')" class="hover:text-green-700">
+                    My Progress ▾
+                </button>
+                <ul id="progressMenu"
+                    class="dropdown hidden absolute bg-white shadow-md rounded-md mt-2 py-2 w-32 text-sm">
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Normal</li>
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Medium</li>
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Great</li>
+                </ul>
+            </li>
+
+            <!-- My Rewards -->
+            <li class="relative dropdown-container">
+                <button onclick="toggleDropdown('rewardMenu')" class="hover:text-green-700">
+                    My Rewards ▾
+                </button>
+                <ul id="rewardMenu"
+                    class="dropdown hidden absolute bg-white shadow-md rounded-md mt-2 py-2 w-40 text-sm">
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">
+                        Special Offers
+                    </li>
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">
+                        Discount Coupons
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Badges Earned -->
+            <li class="relative dropdown-container">
+                <button onclick="toggleDropdown('badgeMenu')" class="hover:text-green-700">
+                    Badges Earned ▾
+                </button>
+                <ul id="badgeMenu"
+                    class="dropdown hidden absolute bg-white shadow-md rounded-md mt-2 py-2 w-32 text-sm">
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Golden</li>
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Silver</li>
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Bronze</li>
+                </ul>
+            </li>
+
+            <!-- Leaderboard -->
+            <li class="hover:text-green-700 cursor-pointer">Leaderboard</li>
+
+            <!-- More -->
+            <li class="relative dropdown-container">
+                <button onclick="toggleDropdown('moreMenu')" class="hover:text-green-700">
+                    More ▾
+                </button>
+                <ul id="moreMenu" class="dropdown hidden absolute bg-white shadow-md rounded-md mt-2 py-2 w-40 text-sm">
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">
+                        Information
+                    </li>
+                    <li class="px-4 py-1 hover:bg-green-100 cursor-pointer">Details</li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="flex flex-col md:flex-row items-center justify-between px-10 py-16">
+        <!-- Left Content -->
+        <div class="max-w-md space-y-6">
+            <h1 class="text-4xl font-bold text-green-800">
+                Welcome to Gamified Farming 🌾
+            </h1>
+            <p class="text-gray-700 text-lg">
+                Experience farming in a fun and interactive way! Grow crops, earn
+                rewards, and discover sustainable practices while playing.
+            </p>
+
+            <!-- Login Box -->
+            <div class="bg-white rounded-xl shadow-lg p-6 w-full">
+                <h2 class="text-xl font-semibold mb-4 text-green-700">Login</h2>
+                <form class="space-y-3">
+                    <input type="text" placeholder="Username / Email"
+                        class="w-full border rounded-md px-3 py-2 focus:ring-2 focus:ring-green-400" />
+                    <input type="password" placeholder="Password"
+                        class="w-full border rounded-md px-3 py-2 focus:ring-2 focus:ring-green-400" />
+                    <div class="flex justify-between items-center text-sm">
+                        <a href="#" class="text-green-600 hover:underline">
+                            Forgot Password?
+                        </a>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-green-600 text-white rounded-md py-2 hover:bg-green-700 transition">
+                        Login
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Image Collage -->
+        <div class="mt-10 md:mt-0 md:w-1/2 grid grid-cols-2 gap-4 justify-center">
+            <img src="https://media.istockphoto.com/id/1280271119/photo/indian-farmer-showing-a-mobile-screen-at-agriculture-field.webp?a=1&b=1&s=612x612&w=0&k=20&c=a9rgk-zTWk06qs6HF4rAu5JewICgo_Grp7pFg5llAlg="
+                style="width: 300px; height: 250px;  margin-left: 20px; margin-top: 20px;">
+            <img src="https://plus.unsplash.com/premium_photo-1661337029136-3a2221bd5099?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzI2fHxzdXN0YWluYWJsZSUyMGFncmljdWx0dXJlfGVufDB8fDB8fHww"
+                style="width: 300px; height: 250px;  margin-left: 20px; margin-top: 20px;">
+            <img src="https://media.istockphoto.com/id/1463452333/photo/smart-farming-holding-young-plant-smart-farming-and-precision-agriculture-4-0-agriculture.webp?a=1&b=1&s=612x612&w=0&k=20&c=5IbWrVxTW2jJwkScVLqEOBpMYi8ZKWx7F5Y1dzqcPhg="
+                style="width: 300px; height: 250px;  margin-left: 20px; margin-top: 10px;">
+            <img src="https://media.istockphoto.com/id/1301128630/photo/young-handsome-agronomist-and-farmer-inspecting-cotton-field-with-tablet.webp?a=1&b=1&s=612x612&w=0&k=20&c=tZMuozm5V7PiITREFAiHUAD63AtsOp3deKa8VE6nGiA="
+                style="width: 300px; height: 250px;  margin-left: 20px; margin-top: 10px;">
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <!-- Info Section -->
+    <section class="px-8 py-16 bg-gradient-to-b from-green-50 to-green-100">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Icon / Emoji -->
+            <div class="text-6xl mb-6 animate-bounce">🌱</div>
+
+            <!-- Heading -->
+            <h2 class="text-4xl font-extrabold text-green-800 mb-4">
+                About Gamified Farming
+            </h2>
+
+            <!-- Divider Line -->
+            <div class="w-24 h-1 bg-green-500 mx-auto mb-8 rounded-full"></div>
+
+            <!-- Description -->
+            <p
+                class="text-green-700 leading-relaxed text-lg bg-white/80 backdrop-blur-sm shadow-md rounded-2xl p-8 hover:shadow-xl transition duration-300">
+                Gamified farming combines the fun of gaming with the importance of
+                agriculture. By using interactive tools, players learn how to manage
+                resources, improve sustainability, and maximize yields. This method not
+                only educates but also motivates people to practice eco-friendly farming
+                in real life. From planting virtual seeds to earning rewards for
+                sustainable choices, the journey is both entertaining and enlightening.
+            </p>
+        </div>
+        <video style="margin-left: 500px;margin-top: 25px;" width="450" height="560" controls>
+            <source src="pk.mp4" type="video/mp4">
+        </video>
+    </section>
+
+</body>
+
+</html>
